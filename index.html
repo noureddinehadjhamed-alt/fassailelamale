@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تحليل نتائج التلاميذ | التقارير البيداغوجية الآلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- ======================================================================
+       VIEW 1: AUTHENTICATION (تسجيل الدخول / إنشاء حساب أستاذ)
+       ====================================================================== -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-hero">
+      <div class="auth-brand">
+        <div class="brand-icon">📊</div>
+        <div>
+          <div style="font-size:1.2rem;font-weight:800;">منصة تحليل النتائج المدرسية</div>
+          <div style="font-size:0.84rem;opacity:0.8;">مساعد الأستاذ والمشرف للتقويم البيداغوجي الشامل</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>تحليل آلي دقيق لنتائج التلاميذ مع بطاقات متابعة وقراءة عامة للقسم</h1>
+        <p>
+          ارفع ملف إكسل لنقاط قسمك، واحصل فوراً على تحليل إحصائي مفصل، قوائم المتفوقين والمعرضين للتعثر والمتعثرين، بطاقة متابعة لكل تلميذ، وتحليل شامل للقسم في كل المواد.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="feature-dot">🛡️</span>
+            <span>نظام حسابات للأساتذة مع صلاحية القبول والإشراف العام للمدير</span>
+          </li>
+          <li>
+            <span class="feature-dot">📥</span>
+            <span>استيراد مباشر لملفات إكسل (.xlsx / .xls / .csv) مع التعرف التلقائي على الأعمدة</span>
+          </li>
+          <li>
+            <span class="feature-dot">🪪</span>
+            <span>بطاقة متابعة فردية لكل تلميذ تعرض تطور نقاطه ومعدله برسوم بيانية</span>
+          </li>
+          <li>
+            <span class="feature-dot">🏫</span>
+            <span>تحليل المستوى العام للقسم في كل المواد مع قراءة عامة وتوصيات لمجلس القسم</span>
+          </li>
+          <li>
+            <span class="feature-dot">📤</span>
+            <span>تنزيل التقرير الكامل بصيغة Excel أو Word أو PDF جاهز للطباعة</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-hero-footer">
+        يعمل بالكامل على جهازك لحماية خصوصية نقاط التلاميذ • يدعم العمل بدون إنترنت
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div style="text-align:center;margin-bottom:20px;">
+          <h2 style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">فضاء الأستاذ والمشرف</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);">سجّل الدخول أو أنشئ حسابك الخاص للبدء</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" id="tab-login" class="auth-tab active">تسجيل الدخول</button>
+          <button type="button" id="tab-register" class="auth-tab">إنشاء حساب جديد</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">البريد الإلكتروني أو اسم المستخدم</label>
+            <input type="text" id="login-email" class="form-control" placeholder="مثال: ostad@school.dz" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">كلمة المرور</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">دخول إلى المنصة</button>
+
+          <div class="auth-divider">الدخول السريع</div>
+          <div class="demo-box" style="margin-bottom:10px;">
+            <div>
+              <strong>حساب المشرف العام (إدارة الأساتذة)</strong>
+              <div style="font-size:0.76rem;">noureddinehadjhamed@gmail.com / admin123</div>
+            </div>
+            <button type="button" id="btn-admin-login" class="btn btn-primary btn-sm">دخول المشرف</button>
+          </div>
+          <div class="demo-box">
+            <div>
+              <strong>حساب أستاذ تجريبي</strong>
+              <div style="font-size:0.76rem;">ostad@school.dz / 123456</div>
+            </div>
+            <button type="button" id="btn-demo-login" class="btn btn-outline btn-sm">دخول أستاذ</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden">
+          <div class="form-group">
+            <label for="reg-name">الاسم واللقب للأستاذ(ة)</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="مثال: أ. سميرة بن علي" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-subject">المادة الدراسية</label>
+              <input type="text" id="reg-subject" class="form-control" placeholder="مثال: الرياضيات" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-level">الطور التعليمي</label>
+              <select id="reg-level" class="form-control">
+                <option value="التعليم المتوسط">التعليم المتوسط</option>
+                <option value="التعليم الثانوي">التعليم الثانوي</option>
+                <option value="التعليم الابتدائي">التعليم الابتدائي</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-school">المؤسسة التعليمية</label>
+            <input type="text" id="reg-school" class="form-control" placeholder="مثال: متوسطة الشهيد ..." required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">البريد الإلكتروني</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="ostad@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">كلمة المرور (6 أحرف على الأقل)</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required />
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;background:var(--warning-bg);padding:8px 12px;border-radius:8px;color:#92400e;">
+            ℹ️ تخضع حسابات الأساتذة الجديدة لموافقة المشرف العام (<strong>noureddinehadjhamed@gmail.com</strong>) قبل التفعيل.
+          </div>
+          <button type="submit" class="btn btn-success btn-block btn-lg">إرسال طلب إنشاء الحساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 2: MAIN APPLICATION SHELL
+       ====================================================================== -->
+  <div id="app-view" class="hidden">
+
+    <!-- Topbar -->
+    <header class="topbar no-print">
+      <div class="topbar-right">
+        <div class="app-logo">
+          <div class="app-logo-badge">📊</div>
+          <span>تحليل النتائج</span>
+        </div>
+        <nav class="nav-links">
+          <button type="button" id="nav-new" class="nav-btn active">
+            <span>📈</span>
+            <span>تحليل مادة</span>
+          </button>
+          <button type="button" id="nav-multisubject" class="nav-btn">
+            <span>🏫</span>
+            <span>القسم (كل المواد)</span>
+          </button>
+          <button type="button" id="nav-history" class="nav-btn">
+            <span>📂</span>
+            <span>التحليلات المحفوظة</span>
+            <span id="history-count" class="nav-count">0</span>
+          </button>
+          <button type="button" id="nav-admin" class="nav-btn hidden">
+            <span>🛡️</span>
+            <span>لوحة المشرف</span>
+            <span id="admin-pending-count" class="nav-count" style="background:var(--warning);">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="topbar-left">
+        <button type="button" id="btn-new-analysis-top" class="btn btn-outline btn-sm">+ تحليل جديد</button>
+        <div class="teacher-chip">
+          <div id="topbar-avatar" class="teacher-avatar">أس</div>
+          <div class="teacher-meta">
+            <div id="topbar-teacher-name" class="teacher-name">الأستاذ</div>
+            <div id="topbar-teacher-sub" class="teacher-sub">المادة • المؤسسة</div>
+          </div>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-danger-outline btn-sm">خروج</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+
+      <!-- ==================================================================
+           TAB 1A: UPLOAD SINGLE-SUBJECT EXCEL & CONFIGURE
+           ================================================================== -->
+      <section id="upload-section">
+        <div class="page-header">
+          <div>
+            <h2>تحميل ملف إكسل لتحليل نتائج القسم</h2>
+            <p>قم برفع ملف إكسل يحتوي على نقاط التلاميذ (التقويم المستمر، الفروض، الاختبارات) للحصول على التحليل الآلي والقراءة البيداغوجية وبطاقات المتابعة.</p>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📥 1. رفع ملف النقاط (Excel / CSV)</div>
+                <div class="card-subtitle">يدعم صيغ .xlsx و .xls و .csv بما فيها كشوف الرقمنة</div>
+              </div>
+            </div>
+
+            <div id="dropzone" class="dropzone">
+              <div class="dropzone-icon">📊</div>
+              <h3>اسحب وأفلت ملف إكسل هنا</h3>
+              <p>أو انقر لاختيار الملف من جهازك</p>
+              <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" class="hidden" />
+              <div class="upload-actions">
+                <button type="button" id="btn-pick-file" class="btn btn-primary">اختيار ملف إكسل</button>
+                <button type="button" id="btn-download-template" class="btn btn-outline">تحميل نموذج إكسل جاهز</button>
+                <button type="button" id="btn-load-demo" class="btn btn-accent">تجربة ببيانات قسم افتراضي</button>
+              </div>
+            </div>
+
+            <div id="file-selected-banner" class="file-selected-banner hidden">
+              <span id="file-selected-name">📄 تم اختيار الملف</span>
+              <button type="button" id="btn-clear-file" class="btn btn-sm btn-outline">تغيير الملف</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⚙️ 2. بيانات القسم وطريقة الاحتساب</div>
+                <div class="card-subtitle">تظهر هذه البيانات في التقرير الرسمي القابل للتنزيل</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfg-class">القسم / الفوج</label>
+                <input type="text" id="cfg-class" class="form-control" placeholder="مثال: 4 متوسط 1" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-subject">المادة الدراسية</label>
+                <input type="text" id="cfg-subject" class="form-control" placeholder="مثال: الرياضيات" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfg-term">الفصل الدراسي</label>
+                <select id="cfg-term" class="form-control">
+                  <option value="الفصل الأول">الفصل الأول</option>
+                  <option value="الفصل الثاني">الفصل الثاني</option>
+                  <option value="الفصل الثالث">الفصل الثالث</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cfg-year">السنة الدراسية</label>
+                <input type="text" id="cfg-year" class="form-control" value="2026/2025" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfg-max-grade">السلم (العلامة القصوى)</label>
+                <select id="cfg-max-grade" class="form-control">
+                  <option value="20" selected>من 20 (المتوسط والثانوي)</option>
+                  <option value="10">من 10 (الابتدائي)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cfg-formula">معادلة حساب المعدل الفصلي</label>
+                <select id="cfg-formula" class="form-control">
+                  <option value="maghreb_2" selected>(التقويم + الفرض + الاختبار×2) ÷ 4</option>
+                  <option value="maghreb_3">(التقويم + الفرض + الاختبار×3) ÷ 5</option>
+                  <option value="simple">(التقويم + الفرض + الاختبار) ÷ 3</option>
+                  <option value="from_file">استخدام عمود المعدل من الملف مباشرة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column Mapping & Preview -->
+        <div id="mapping-card" class="card hidden">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🔗 3. مطابقة أعمدة الملف ومعاينة البيانات</div>
+              <div class="card-subtitle">تم التعرف تلقائياً على الأعمدة — يمكنك تعديلها إذا لزم الأمر ثم الضغط على بدء التحليل</div>
+            </div>
+            <button type="button" id="btn-run-analysis" class="btn btn-success btn-lg">
+              🚀 بدء التحليل الآلي للنتائج
+            </button>
+          </div>
+
+          <div class="mapping-grid">
+            <div class="form-group">
+              <label for="map-name">عمود الاسم واللقب (أو اللقب)</label>
+              <select id="map-name" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="map-second-name">عمود الاسم (إن كان منفصلاً)</label>
+              <select id="map-second-name" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="map-continuous">عمود التقويم المستمر</label>
+              <select id="map-continuous" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="map-test1">عمود الفرض (أو الفرض 1)</label>
+              <select id="map-test1" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="map-test2">عمود الفرض 2 (اختياري)</label>
+              <select id="map-test2" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="map-exam">عمود الاختبار</label>
+              <select id="map-exam" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="map-overall">عمود المعدل (اختياري)</label>
+              <select id="map-overall" class="form-control"></select>
+            </div>
+          </div>
+
+          <div style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">
+            معاينة أول 5 صفوف من الملف:
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead id="preview-thead"></thead>
+              <tbody id="preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 1B: SINGLE-SUBJECT AUTOMATED ANALYSIS RESULTS
+           ================================================================== -->
+      <section id="results-section" class="hidden">
+        <div class="print-only-header">
+          <div class="print-header-top">
+            <span id="print-school">المؤسسة التعليمية</span>
+            <span>الجمهورية • وزارة التربية الوطنية</span>
+            <span id="print-year">السنة الدراسية</span>
+          </div>
+          <div class="print-header-title">تقرير تحليل نتائج التلاميذ والقراءة البيداغوجية</div>
+          <div id="print-meta" class="print-header-meta"></div>
+        </div>
+
+        <div class="page-header no-print">
+          <div>
+            <h2 id="report-title">تحليل نتائج القسم</h2>
+            <p id="report-subtitle">المادة • الفصل الدراسي</p>
+          </div>
+          <div class="export-bar">
+            <button type="button" id="btn-export-excel" class="btn btn-success">📥 تنزيل إكسل (.xlsx)</button>
+            <button type="button" id="btn-export-word" class="btn btn-primary">📄 تنزيل Word (.doc)</button>
+            <button type="button" id="btn-export-pdf" class="btn btn-accent">🖨️ طباعة / PDF</button>
+            <button type="button" id="btn-back-upload" class="btn btn-outline">تحليل ملف آخر</button>
+          </div>
+        </div>
+
+        <div id="kpi-grid" class="kpi-grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 تحليل المكونات ومعدل القسم في كل منها</div>
+              <div class="card-subtitle">مقارنة شاملة لنقاط التقويم المستمر، الفروض، الاختبارات، والمعدل العام للقسم</div>
+            </div>
+          </div>
+          <div id="components-grid" class="components-grid"></div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📈 مقارنة معدلات القسم حسب المكونات</div>
+            </div>
+            <div class="chart-box"><canvas id="chart-components"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🍩 توزيع التلاميذ حسب فئات المعدل</div>
+            </div>
+            <div class="chart-box"><canvas id="chart-distribution"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📝 القراءة البيداغوجية الدقيقة في النتائج</div>
+              <div class="card-subtitle">قراءة آلية مبنية على المؤشرات الإحصائية الفعلية للقسم</div>
+            </div>
+          </div>
+          <div id="reading-grid" class="reading-grid"></div>
+          <div class="recommendations-box">
+            <h4>💡 التوصيات البيداغوجية وخطة المعالجة المقترحة</h4>
+            <ul id="recommendations-list" class="recommendations-list"></ul>
+          </div>
+          <div class="form-group no-print" style="margin-top:18px;margin-bottom:0;">
+            <label for="teacher-notes-input">ملاحظات إضافية للأستاذ(ة) — تُدرج تلقائياً في ملف التقرير عند التنزيل:</label>
+            <textarea id="teacher-notes-input" class="form-control" rows="3" placeholder="أضف أي ملاحظات بيداغوجية خاصة بالقسم أو التلاميذ..."></textarea>
+          </div>
+        </div>
+
+        <!-- 3 Categorized Student Lists: Top / At-Risk / Struggling -->
+        <div class="highlights-grid-3">
+          <div class="card" style="margin-bottom:0;border-top:4px solid var(--success);">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🏆 قائمة المتفوقين</div>
+                <div class="card-subtitle">المعدل ≥ 70% — انقر لعرض بطاقة المتابعة</div>
+              </div>
+              <span id="count-top-badge" class="badge badge-good">0</span>
+            </div>
+            <div id="top-students-list"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;border-top:4px solid var(--warning);">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⚠️ قائمة المعرضين للتعثر</div>
+                <div class="card-subtitle">معدل هش (10–11.99) أو إخفاق في الاختبار</div>
+              </div>
+              <span id="count-atrisk-badge" class="badge badge-average">0</span>
+            </div>
+            <div id="atrisk-students-list"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;border-top:4px solid var(--danger);">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎯 قائمة المتعثرين</div>
+                <div class="card-subtitle">معدل أقل من العتبة — يحتاجون معالجة</div>
+              </div>
+              <span id="count-struggling-badge" class="badge badge-weak">0</span>
+            </div>
+            <div id="struggling-students-list"></div>
+          </div>
+        </div>
+
+        <!-- Full Students Table -->
+        <div class="card" style="margin-top:22px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📋 كشف نتائج التلاميذ المفصل (مع بطاقة المتابعة الفردية)</div>
+              <div class="card-subtitle">انقر على اسم أي تلميذ أو زر "بطاقة المتابعة" لعرض تطور نقاطه ومعدله</div>
+            </div>
+            <span id="students-count-badge" class="badge badge-fair">0 تلميذ</span>
+          </div>
+
+          <div class="table-controls no-print">
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all">الكل</button>
+              <button type="button" class="filter-pill" data-filter="top">🏆 المتفوقون</button>
+              <button type="button" class="filter-pill" data-filter="at_risk">⚠️ المعرضون للتعثر</button>
+              <button type="button" class="filter-pill" data-filter="fail">🎯 المتعثرون</button>
+              <button type="button" class="filter-pill" data-filter="pass">✅ الناجحون</button>
+            </div>
+            <input type="search" id="student-search" class="form-control" style="max-width:260px;" placeholder="🔍 بحث باسم التلميذ..." />
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>الرتبة</th>
+                  <th>الاسم واللقب</th>
+                  <th>التقويم المستمر</th>
+                  <th>الفروض</th>
+                  <th>الاختبار</th>
+                  <th>المعدل العام</th>
+                  <th>التقدير</th>
+                  <th class="no-print">المتابعة</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="print-only-footer">
+          <div>إمضاء الأستاذ(ة):<br /><br /><span id="print-teacher-sign"></span></div>
+          <div>إمضاء مدير المؤسسة:<br /><br />................................</div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 2: MULTI-SUBJECT CLASS OVERALL ANALYSIS (كل المواد)
+           ================================================================== -->
+      <section id="multisubject-view" class="hidden">
+        <div class="page-header no-print">
+          <div>
+            <h2>🏫 تحليل المستوى العام للقسم في كل المواد</h2>
+            <p>تحليل شامل لنتائج القسم عبر جميع المواد مع قراءة عامة لمجلس القسم، وتحديد المتفوقين والمعرضين للتعثر والمتعثرين.</p>
+          </div>
+        </div>
+
+        <div class="upload-grid no-print">
+          <!-- Option A: Upload Multi-Subject Excel -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📥 الطريقة 1: رفع ملف إكسل شامل لكل المواد</div>
+                <div class="card-subtitle">ملف يحتوي عمود "الاسم واللقب" وأعمدة معدلات المواد (رياضيات، عربية، فيزياء...)</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <input type="file" id="multi-excel-input" accept=".xlsx,.xls,.csv" class="hidden" />
+              <button type="button" id="btn-multi-pick" class="btn btn-primary">اختيار ملف إكسل كل المواد</button>
+              <button type="button" id="btn-multi-template" class="btn btn-outline">تحميل نموذج إكسل</button>
+              <button type="button" id="btn-multi-demo" class="btn btn-accent">تجربة قسم في 6 مواد</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="multi-class-name">اسم القسم</label>
+                <input type="text" id="multi-class-name" class="form-control" value="4 متوسط 1" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="multi-term">الفصل الدراسي</label>
+                <select id="multi-term" class="form-control">
+                  <option value="الفصل الأول">الفصل الأول</option>
+                  <option value="الفصل الثاني">الفصل الثاني</option>
+                  <option value="الفصل الثالث">الفصل الثالث</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option B: Auto-Aggregate from Saved Reports -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔗 الطريقة 2: دمج تلقائي من تقارير المواد المحفوظة</div>
+                <div class="card-subtitle">يجمع تلقائياً معدلات التلاميذ من التقارير المحفوظة لنفس القسم</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="multi-saved-class-select">اختر القسم المراد دمجه من التقارير المحفوظة</label>
+              <select id="multi-saved-class-select" class="form-control"></select>
+            </div>
+            <button type="button" id="btn-multi-aggregate" class="btn btn-success btn-block">
+              🔄 دمج وتحليل جميع المواد المحفوظة لهذا القسم
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Subject Results Area -->
+        <div id="multi-results-area" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div id="multi-report-title" class="card-title">التقرير العام للقسم</div>
+                <div id="multi-report-sub" class="card-subtitle"></div>
+              </div>
+              <div class="export-bar no-print">
+                <button type="button" id="btn-multi-export-excel" class="btn btn-success btn-sm">📥 تنزيل إكسل شامل</button>
+                <button type="button" id="btn-multi-export-pdf" class="btn btn-accent btn-sm">🖨️ طباعة / PDF</button>
+              </div>
+            </div>
+
+            <div id="multi-kpi-grid" class="kpi-grid"></div>
+
+            <div class="card" style="background:var(--bg-muted);margin-bottom:18px;">
+              <div class="card-header">
+                <div class="card-title">📊 مقارنة معدلات القسم في جميع المواد</div>
+              </div>
+              <div class="chart-box"><canvas id="chart-multi-subjects"></canvas></div>
+            </div>
+
+            <div class="card-title" style="margin-bottom:10px;">📚 تفاصيل نتائج القسم حسب كل مادة</div>
+            <div class="table-wrapper" style="margin-bottom:22px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المادة</th>
+                    <th>معدل القسم</th>
+                    <th>نسبة النجاح</th>
+                    <th>أعلى نقطة</th>
+                    <th>أدنى نقطة</th>
+                    <th>الانحراف المعياري</th>
+                    <th>المستوى</th>
+                  </tr>
+                </thead>
+                <tbody id="multi-subjects-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="card-title" style="margin-bottom:12px;">📝 القراءة العامة لنتائج القسم في كل المواد</div>
+            <div id="multi-reading-grid" class="reading-grid"></div>
+            <div class="recommendations-box" style="margin-bottom:22px;">
+              <h4>💡 توصيات مجلس القسم وخطة الدعم العامة</h4>
+              <ul id="multi-recommendations-list" class="recommendations-list"></ul>
+            </div>
+
+            <!-- 3 Lists for All-Subjects -->
+            <div class="highlights-grid-3">
+              <div class="card" style="margin-bottom:0;border-top:4px solid var(--success);">
+                <div class="card-header">
+                  <div class="card-title">🏆 المتفوقون (كل المواد)</div>
+                  <span id="multi-top-count" class="badge badge-good">0</span>
+                </div>
+                <div id="multi-top-list"></div>
+              </div>
+              <div class="card" style="margin-bottom:0;border-top:4px solid var(--warning);">
+                <div class="card-header">
+                  <div class="card-title">⚠️ المعرضون للتعثر</div>
+                  <span id="multi-atrisk-count" class="badge badge-average">0</span>
+                </div>
+                <div id="multi-atrisk-list"></div>
+              </div>
+              <div class="card" style="margin-bottom:0;border-top:4px solid var(--danger);">
+                <div class="card-header">
+                  <div class="card-title">🎯 المتعثرون (كل المواد)</div>
+                  <span id="multi-struggling-count" class="badge badge-weak">0</span>
+                </div>
+                <div id="multi-struggling-list"></div>
+              </div>
+            </div>
+
+            <div class="card-title" style="margin:22px 0 10px;">📋 كشف التلاميذ العام في جميع المواد</div>
+            <div class="table-wrapper">
+              <table>
+                <thead id="multi-students-thead"></thead>
+                <tbody id="multi-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 3: SAVED REPORTS HISTORY
+           ================================================================== -->
+      <section id="history-view" class="hidden">
+        <div class="page-header">
+          <div>
+            <h2 id="history-heading">التحليلات المحفوظة في حسابك</h2>
+            <p id="history-subheading">يمكنك استعراض أي تقرير سابق أو إعادة تنزيله بصيغة Excel أو Word أو PDF.</p>
+          </div>
+        </div>
+        <div id="history-list"></div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 4: ADMIN PANEL (لوحة المشرف العام - noureddinehadjhamed@gmail.com)
+           ================================================================== -->
+      <section id="admin-view" class="hidden">
+        <div class="page-header">
+          <div>
+            <h2>🛡️ لوحة المشرف العام — إدارة حسابات الأساتذة والتقارير</h2>
+            <p>صلاحية حصرية للبريد الإلكتروني <strong>noureddinehadjhamed@gmail.com</strong> لقبول حسابات الأساتذة والاطلاع على جميع التحليلات.</p>
+          </div>
+        </div>
+
+        <div id="admin-kpi-grid" class="kpi-grid" style="grid-template-columns:repeat(4,1fr);"></div>
+
+        <!-- Pending Approvals -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⏳ طلبات تسجيل الأساتذة قيد المراجعة</div>
+              <div class="card-subtitle">وافق على حسابات الأساتذة الجديدة للسماح لهم بالدخول إلى المنصة</div>
+            </div>
+          </div>
+          <div id="admin-pending-list"></div>
+        </div>
+
+        <!-- All Teachers Accounts -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👥 جميع حسابات الأساتذة المسجلين</div>
+              <div class="card-subtitle">إدارة حالة الحسابات والوصول المباشر لتقارير كل أستاذ</div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>الأستاذ(ة)</th>
+                  <th>البريد الإلكتروني</th>
+                  <th>المادة والمؤسسة</th>
+                  <th>الحالة</th>
+                  <th>عدد التقارير</th>
+                  <th>إجراءات الإدارة</th>
+                </tr>
+              </thead>
+              <tbody id="admin-teachers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selected Teacher's Reports Viewer -->
+        <div id="admin-teacher-reports-card" class="card hidden">
+          <div class="card-header">
+            <div>
+              <div id="admin-selected-teacher-title" class="card-title">تقارير الأستاذ</div>
+              <div class="card-subtitle">يمكنك فتح أي تقرير والاطلاع على نتائجه وبطاقات التلاميذ</div>
+            </div>
+            <button type="button" id="btn-close-teacher-reports" class="btn btn-outline btn-sm">إغلاق</button>
+          </div>
+          <div id="admin-selected-teacher-reports"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: STUDENT FOLLOW-UP CARD (بطاقة متابعة التلميذ)
+       ====================================================================== -->
+  <div id="student-card-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="sc-name" style="font-size:1.25rem;font-weight:800;color:var(--primary-dark);">بطاقة متابعة التلميذ</h3>
+          <div id="sc-subtitle" style="font-size:0.85rem;color:var(--text-muted);">القسم • المادة • الفصل</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="btn-sc-export-word" class="btn btn-primary btn-sm">📄 تنزيل البطاقة (Word)</button>
+          <button type="button" id="btn-sc-close" class="modal-close-btn" title="إغلاق">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="sc-kpi-row" class="student-kpi-row"></div>
+
+        <div class="card" style="background:var(--bg-muted);padding:16px;margin-bottom:18px;">
+          <div class="card-title" style="font-size:0.98rem;margin-bottom:10px;">📈 تطور نقاط ومعدل التلميذ</div>
+          <div class="chart-box" style="height:240px;">
+            <canvas id="chart-student-progress"></canvas>
+          </div>
+        </div>
+
+        <div id="sc-pedagogical-note" class="reading-block tone-accent" style="margin-bottom:18px;"></div>
+
+        <div id="sc-history-section">
+          <div class="card-title" style="font-size:0.98rem;margin-bottom:10px;">🗂️ سجل التلميذ عبر التقارير المحفوظة (المواد والفصول)</div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>المادة</th>
+                  <th>الفصل</th>
+                  <th>التقويم</th>
+                  <th>الفروض</th>
+                  <th>الاختبار</th>
+                  <th>معدل التلميذ</th>
+                  <th>معدل القسم</th>
+                </tr>
+              </thead>
+              <tbody id="sc-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Vendor Libraries (100% offline capable) -->
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
