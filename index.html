@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة تحليل نتائج التلاميذ | التقرير البيداغوجي الشامل</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مدرسة فسائل الأمل | منصة تحليل نتائج التلاميذ</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,34 +26,17 @@
   <section id="auth-view" class="auth-view no-print">
     <div class="auth-shell">
       <div class="auth-hero">
-        <div class="brand-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-          </svg>
+        <div class="auth-hero-top">
+          <div class="brand-badge">
+            <img src="logo.png" alt="شعار مدرسة فسائل الأمل" class="school-logo-hero" />
+          </div>
         </div>
-        <h1>منصة تحليل نتائج التلاميذ</h1>
-        <p class="auth-subtitle">
-          منصة بيداغوجية متكاملة لتحليل نتائج التلاميذ في كل مادة وفي جميع المواد، مع بطاقة متابعة فردية لكل تلميذ ولوحة إدارة لقبول حسابات الأساتذة.
-        </p>
-        <ul class="auth-features">
-          <li>
-            <span class="feat-dot"></span>
-            <span>نظام صلاحيات كامل مع موافقة المدير على حسابات الأساتذة الجدد</span>
-          </li>
-          <li>
-            <span class="feat-dot"></span>
-            <span>تحليل آلي لمعدل القسم في التقويم، الفروض، والاختبارات + تحليل كل المواد</span>
-          </li>
-          <li>
-            <span class="feat-dot"></span>
-            <span>تصنيف دقيق لقوائم المتفوقين، المعرضين للتعثر، والمتعثرين</span>
-          </li>
-          <li>
-            <span class="feat-dot"></span>
-            <span>بطاقة متابعة فردية لكل تلميذ تعرض تطور نقاطه ومعدله بالرسوم البيانية</span>
-          </li>
-        </ul>
+        <div class="auth-hero-glass">
+          <h1>منصة تحليل نتائج التلاميذ</h1>
+          <p class="auth-subtitle">
+            منصة بيداغوجية متكاملة لمدرسة فسائل الأمل لتحليل نتائج التلاميذ في كل مادة وفي جميع المواد، مع بطاقة متابعة فردية لكل تلميذ ولوحة إدارة لحسابات الأساتذة.
+          </p>
+        </div>
       </div>
 
       <div class="auth-card">
@@ -73,17 +57,8 @@
           </div>
           <button type="submit" class="btn btn-primary btn-block">دخول إلى الحساب</button>
 
-          <div class="auth-divider"><span>دخول سريع للتجربة</span></div>
-          <div class="quick-login-row">
-            <button type="button" id="btn-demo-login" class="btn btn-outline btn-sm">
-              حساب أستاذ تجريبي
-            </button>
-            <button type="button" id="btn-admin-quick" class="btn btn-secondary btn-sm">
-              دخول المدير العام
-            </button>
-          </div>
           <p class="auth-note">
-            حساب المدير العام (<code>noureddinehadjhamed@gmail.com</code>) يملك صلاحية الوصول لجميع حسابات الأساتذة وقبول التسجيلات الجديدة.
+            الدخول إلى المنصة متاح فقط بعد تقديم <strong>طلب إنشاء حساب</strong> وقبوله من طرف المشرف العام (<code>noureddinehadjhamed@gmail.com</code>).
           </p>
         </form>
 
@@ -102,7 +77,7 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="reg-school">المؤسسة التعليمية</label>
-              <input type="text" id="reg-school" placeholder="مثال: متوسطة / ثانوية ..." />
+              <input type="text" id="reg-school" value="مدرسة فسائل الأمل - بريان، غرداية" placeholder="مدرسة فسائل الأمل" />
             </div>
             <div class="form-group">
               <label for="reg-year">السنة الدراسية</label>
@@ -138,15 +113,12 @@
     <header class="app-header no-print">
       <div class="header-right">
         <div class="brand-mini">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-          </svg>
+          <img src="logo.png" alt="شعار مدرسة فسائل الأمل" class="school-logo-header" />
         </div>
         <div>
           <h2 class="header-title">
-            تحليل نتائج التلاميذ
-            <span id="admin-role-badge" class="pill pill-info hidden" style="margin-right:6px;">المدير العام</span>
+            مدرسة فسائل الأمل — تحليل النتائج
+            <span id="admin-role-badge" class="pill pill-info hidden" style="margin-right:6px;">المشرف العام</span>
           </h2>
           <p class="header-subtitle" id="header-teacher-meta">الأستاذ</p>
         </div>
@@ -392,6 +364,7 @@
                 <p><strong>المادة:</strong> <span id="rep-subject">—</span></p>
               </div>
               <div class="official-center">
+                <img src="logo.png" alt="شعار مدرسة فسائل الأمل" class="report-school-logo" />
                 <h2>تقرير تحليل نتائج التلاميذ</h2>
                 <p id="rep-term-year">—</p>
               </div>
@@ -678,6 +651,7 @@
                 <p><strong>المشرف / المعدّ:</strong> <span id="ms-rep-author">—</span></p>
               </div>
               <div class="official-center">
+                <img src="logo.png" alt="شعار مدرسة فسائل الأمل" class="report-school-logo" />
                 <h2>التحليل العام لنتائج القسم (كل المواد)</h2>
                 <p id="ms-rep-term">—</p>
               </div>
@@ -865,9 +839,12 @@
       </div>
 
       <div class="student-card-banner">
-        <div>
-          <h3 id="sc-name">—</h3>
-          <p id="sc-meta-line">—</p>
+        <div class="sc-banner-identity">
+          <img src="logo.png" alt="شعار مدرسة فسائل الأمل" class="report-school-logo" />
+          <div>
+            <h3 id="sc-name">—</h3>
+            <p id="sc-meta-line">—</p>
+          </div>
         </div>
         <div id="sc-status-badge"></div>
       </div>

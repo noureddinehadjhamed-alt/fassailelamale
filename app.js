@@ -198,7 +198,7 @@
       return list.map((u) => ({
         ...u,
         role: u.email.toLowerCase() === ADMIN_EMAIL ? "admin" : u.role || "teacher",
-        status: u.email.toLowerCase() === ADMIN_EMAIL ? "approved" : u.status || "approved",
+        status: u.email.toLowerCase() === ADMIN_EMAIL ? "approved" : u.status || "pending",
       }));
     } catch {
       return [];
@@ -259,38 +259,35 @@
     }
   }
 
-  // ---------------------- Seed Default Admin & Demo Accounts ----------------------
+  // ---------------------- Seed Master Admin Account Only ----------------------
   async function ensureSeedAccounts() {
-    const users = getUsers();
+    let users = getUsers();
     let changed = false;
+    const adminHash = await hashPassword("lamia1992");
 
-    if (!users.some((u) => u.email.toLowerCase() === ADMIN_EMAIL)) {
+    // Remove legacy pre-approved demo account so every teacher must request registration
+    const beforeLen = users.length;
+    users = users.filter((u) => u.id !== "demo_teacher_1");
+    if (users.length !== beforeLen) changed = true;
+
+    const existingAdmin = users.find((u) => u.email.toLowerCase() === ADMIN_EMAIL);
+    if (!existingAdmin) {
       users.push({
         id: "admin_master",
-        name: "المدير العام (نور الدين حاج حامد)",
+        name: "المشرف العام (نور الدين حاج حامد)",
         subject: "الإدارة التربوية",
-        school: "المؤسسة التربوية",
+        school: "مدرسة فسائل الأمل - بريان، غرداية",
         year: "2026 / 2027",
         email: ADMIN_EMAIL,
         role: "admin",
         status: "approved",
-        passwordHash: await hashPassword("admin1234"),
+        passwordHash: adminHash,
       });
       changed = true;
-    }
-
-    if (!users.some((u) => u.email.toLowerCase() === "teacher@school.dz")) {
-      users.push({
-        id: "demo_teacher_1",
-        name: "الأستاذ كريم بن علي",
-        subject: "الرياضيات",
-        school: "متوسطة الشهيد العربي بن مهيدي",
-        year: "2026 / 2027",
-        email: "teacher@school.dz",
-        role: "teacher",
-        status: "approved",
-        passwordHash: await hashPassword("1234"),
-      });
+    } else if (existingAdmin.passwordHash !== adminHash) {
+      existingAdmin.passwordHash = adminHash;
+      existingAdmin.role = "admin";
+      existingAdmin.status = "approved";
       changed = true;
     }
 
@@ -388,17 +385,6 @@
       const users = getUsers();
       const existing = users.find((u) => u.email.toLowerCase() === email);
       if (existing) {
-        // Allow Admin to reset/claim their own password on first registration if desired
-        if (email === ADMIN_EMAIL) {
-          existing.name = name || existing.name;
-          existing.school = school || existing.school;
-          existing.year = year;
-          existing.passwordHash = await hashPassword(password);
-          saveUsers(users);
-          await loginUser(existing);
-          showToast("تم تحديث بيانات المدير العام وتسجيل الدخول بنجاح!", "success");
-          return;
-        }
         showToast("هذا البريد الإلكتروني مسجل مسبقاً.", "error");
         return;
       }
@@ -426,24 +412,6 @@
         $("register-form").reset();
         $("tab-login").click();
         showToast(`تم إرسال طلب إنشاء الحساب بنجاح! بانتظار قبول المدير (${ADMIN_EMAIL}).`, "success");
-      }
-    });
-
-    $("btn-demo-login").addEventListener("click", async () => {
-      await ensureSeedAccounts();
-      const demo = getUsers().find((u) => u.email.toLowerCase() === "teacher@school.dz");
-      if (demo) {
-        await loginUser(demo);
-        showToast("تم الدخول بحساب الأستاذ التجريبي", "success");
-      }
-    });
-
-    $("btn-admin-quick").addEventListener("click", async () => {
-      await ensureSeedAccounts();
-      const admin = getUsers().find((u) => u.email.toLowerCase() === ADMIN_EMAIL);
-      if (admin) {
-        await loginUser(admin);
-        showToast("مرحباً بك في لوحة المدير العام", "success");
       }
     });
 
@@ -1261,8 +1229,8 @@
     };
 
     $("nav-results-btn").disabled = false;
-    renderReport(state.currentReport);
     switchSection("results");
+    renderReport(state.currentReport);
     showToast(`تم تحليل نتائج ${students.length} تلميذاً بنجاح!`, "success");
   }
 
@@ -2746,8 +2714,8 @@
         if (rep) {
           state.currentReport = rep;
           $("nav-results-btn").disabled = false;
-          renderReport(rep);
           switchSection("results");
+          renderReport(rep);
         }
       });
     });
@@ -2877,8 +2845,8 @@
         if (rep) {
           state.currentReport = rep;
           $("nav-results-btn").disabled = false;
-          renderReport(rep);
           switchSection("results");
+          renderReport(rep);
         }
       });
     });
