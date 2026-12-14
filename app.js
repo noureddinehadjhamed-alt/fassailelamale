@@ -198,7 +198,7 @@
       return list.map((u) => ({
         ...u,
         role: u.email.toLowerCase() === ADMIN_EMAIL ? "admin" : u.role || "teacher",
-        status: u.email.toLowerCase() === ADMIN_EMAIL ? "approved" : u.status || "pending",
+        status: "approved",
       }));
     } catch {
       return [];
@@ -251,12 +251,8 @@
 
   function updateHeaderBadges() {
     $("history-count").textContent = String(getTeacherHistory().length);
-    if (isAdmin(state.currentUser)) {
-      const pending = getUsers().filter((u) => u.status === "pending").length;
-      const badge = $("admin-pending-count");
-      badge.textContent = String(pending);
-      badge.classList.toggle("hidden", pending === 0);
-    }
+    const badge = $("admin-pending-count");
+    if (badge) badge.classList.add("hidden");
   }
 
   // ---------------------- Seed Master Admin Account Only ----------------------
@@ -352,16 +348,6 @@
         showToast("كلمة المرور غير صحيحة.", "error");
         return;
       }
-      if (!isAdmin(user)) {
-        if (user.status === "pending") {
-          showToast(`حسابك قيد انتظار موافقة المدير العام (${ADMIN_EMAIL}).`, "error");
-          return;
-        }
-        if (user.status === "rejected") {
-          showToast("تم رفض أو تعليق هذا الحساب من طرف المدير العام.", "error");
-          return;
-        }
-      }
       await loginUser(user);
       showToast(`مرحباً بك، ${user.name}`, "success");
     });
@@ -398,21 +384,15 @@
         year,
         email,
         role: isMaster ? "admin" : "teacher",
-        status: isMaster ? "approved" : "pending",
+        status: "approved",
         createdAt: new Date().toLocaleDateString("ar-DZ"),
         passwordHash: await hashPassword(password),
       };
       users.push(newUser);
       saveUsers(users);
-
-      if (isMaster) {
-        await loginUser(newUser);
-        showToast("تم تفعيل حساب المدير العام بنجاح!", "success");
-      } else {
-        $("register-form").reset();
-        $("tab-login").click();
-        showToast(`تم إرسال طلب إنشاء الحساب بنجاح! بانتظار قبول المدير (${ADMIN_EMAIL}).`, "success");
-      }
+      $("register-form").reset();
+      await loginUser(newUser);
+      showToast(`تم إنشاء حسابك بنجاح! مرحباً بك، ${newUser.name}`, "success");
     });
 
     $("btn-logout").addEventListener("click", logoutUser);
@@ -2579,15 +2559,15 @@
     if (!isAdmin(state.currentUser)) return;
     const users = getUsers();
     const teachers = users.filter((u) => u.email.toLowerCase() !== ADMIN_EMAIL);
-    const pendingCount = teachers.filter((u) => u.status === "pending").length;
-    const approvedCount = teachers.filter((u) => u.status === "approved").length;
     const allReports = getAllSystemReports();
+    const uniqueSubjects = new Set(teachers.map((t) => (t.subject || "").trim()).filter(Boolean)).size;
+    const totalStudentsAnalyzed = allReports.reduce((acc, r) => acc + (r.students?.length || 0), 0);
 
     $("admin-kpi-grid").innerHTML = [
       { label: "إجمالي حسابات الأساتذة", value: String(teachers.length), sub: "المسجلون في المنصة", cls: "kpi-indigo" },
-      { label: "طلبات بانتظار القبول", value: String(pendingCount), sub: "تحتاج مراجعتك", cls: pendingCount > 0 ? "kpi-red" : "kpi-green" },
-      { label: "الحسابات المفعّلة", value: String(approvedCount), sub: "أساتذة نشطون", cls: "kpi-teal" },
+      { label: "عدد المواد المسجلة", value: String(uniqueSubjects), sub: "تخصصات الأساتذة", cls: "kpi-teal" },
       { label: "إجمالي تقارير التحليل", value: String(allReports.length), sub: "محفوظة لدى كل الأساتذة", cls: "kpi-amber" },
+      { label: "إجمالي التلاميذ المحللين", value: String(totalStudentsAnalyzed), sub: "عبر جميع التقارير", cls: "kpi-green" },
     ]
       .map((k) => `<div class="kpi-card ${k.cls}"><div class="kpi-label">${k.label}</div><div class="kpi-value">${k.value}</div><div class="kpi-sub">${k.sub}</div></div>`)
       .join("");
@@ -2598,24 +2578,20 @@
   }
 
   function renderAdminUsersTable(teachers) {
-    const filter = $("admin-user-filter").value;
-    const filtered = teachers.filter((u) => filter === "all" || u.status === filter);
+    const q = ($("admin-user-search")?.value || "").trim().toLowerCase();
+    const filtered = teachers.filter(
+      (u) => !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) || (u.subject || "").toLowerCase().includes(q)
+    );
     const tbody = $("admin-users-table").querySelector("tbody");
 
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">لا توجد حسابات ضمن هذا التصنيف.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px;">لا توجد حسابات أساتذة مسجلة حالياً.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = filtered
       .map((u) => {
         const repCount = getUserHistoryById(u.id).length;
-        const stPill =
-          u.status === "approved"
-            ? '<span class="pill pill-success">مقبول ومفعّل</span>'
-            : u.status === "pending"
-            ? '<span class="pill pill-warning">قيد الانتظار</span>'
-            : '<span class="pill pill-danger">مرفوض / معلق</span>';
         return `
           <tr>
             <td><strong>${escapeHtml(u.name)}</strong></td>
@@ -2623,37 +2599,18 @@
             <td>${escapeHtml(u.subject || "—")}</td>
             <td>${escapeHtml(u.school || "—")}</td>
             <td>${repCount}</td>
-            <td>${stPill}</td>
             <td>
               <div class="action-btn-group">
-                ${u.status !== "approved" ? `<button type="button" class="btn btn-primary btn-sm" data-admin-approve="${u.id}">قبول</button>` : ""}
-                ${u.status !== "rejected" ? `<button type="button" class="btn btn-outline btn-sm" data-admin-reject="${u.id}">تعليق</button>` : ""}
-                <button type="button" class="btn btn-danger-outline btn-sm" data-admin-delete="${u.id}">حذف</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" data-admin-delete="${u.id}">حذف الحساب</button>
               </div>
             </td>
           </tr>`;
       })
       .join("");
 
-    tbody.querySelectorAll("[data-admin-approve]").forEach((btn) => {
-      btn.addEventListener("click", () => updateTeacherStatus(btn.dataset.adminApprove, "approved"));
-    });
-    tbody.querySelectorAll("[data-admin-reject]").forEach((btn) => {
-      btn.addEventListener("click", () => updateTeacherStatus(btn.dataset.adminReject, "rejected"));
-    });
     tbody.querySelectorAll("[data-admin-delete]").forEach((btn) => {
       btn.addEventListener("click", () => deleteTeacherAccount(btn.dataset.adminDelete));
     });
-  }
-
-  function updateTeacherStatus(userId, newStatus) {
-    const users = getUsers();
-    const target = users.find((u) => u.id === userId);
-    if (!target) return;
-    target.status = newStatus;
-    saveUsers(users);
-    renderAdminPanel();
-    showToast(newStatus === "approved" ? `تم قبول وتفعيل حساب ${target.name}` : `تم تعليق حساب ${target.name}`, "success");
   }
 
   function deleteTeacherAccount(userId) {
@@ -3040,7 +2997,7 @@
     });
 
     // Admin filters
-    $("admin-user-filter").addEventListener("change", () => {
+    $("admin-user-search")?.addEventListener("input", () => {
       const teachers = getUsers().filter((u) => u.email.toLowerCase() !== ADMIN_EMAIL);
       renderAdminUsersTable(teachers);
     });
